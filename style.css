@@ -1,0 +1,341 @@
+/* ==========================================================================
+   CSS CUSTOM PROPERTIES & VARIABLE DECLARATIONS (Light/Dark Synergy)
+   ========================================================================== */
+:root[data-theme="dark"] {
+    --bg-primary: #0f172a;
+    --bg-secondary: rgba(30, 41, 59, 0.7);
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-glow: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    --accent-hover: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+    --card-shadow: rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme="light"] {
+    --bg-primary: #f1f5f9;
+    --bg-secondary: rgba(255, 255, 255, 0.8);
+    --glass-bg: rgba(255, 255, 255, 0.4);
+    --glass-border: rgba(0, 0, 0, 0.08);
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --accent-glow: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --accent-hover: linear-gradient(135deg, #3730a3 0%, #6d28d9 100%);
+    --card-shadow: rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   RESET & SYSTEM BASE RULES
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-main);
+    transition: background-color 0.4s ease, color 0.4s ease;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* ==========================================================================
+   PRELOADER ANIMATION SYSTEM
+   ========================================================================== */
+#preloader {
+    position: fixed;
+    top:0; left:0; width:100vw; height:100vh;
+    background: var(--bg-primary);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid var(--text-muted);
+    border-top-color: #6366f1;
+    border-radius: 50%;
+    animation: spin 1s infinite linear;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ==========================================================================
+   GLASSMORPHISM PATTERNS
+   ========================================================================== */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px 0 var(--card-shadow);
+}
+
+/* ==========================================================================
+   NAVIGATIONAL INFRASTRUCTURE
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0; width: 100%; z-index: 1000;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+}
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text-main);
+}
+.logo span {
+    background: var(--accent-glow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+.nav-link {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 600;
+    transition: color 0.3s ease;
+    position: relative;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--text-main);
+}
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -6px; left: 0; width: 100%; height: 2px;
+    background: var(--accent-glow);
+}
+.theme-btn {
+    background: none; border: none;
+    color: var(--text-main);
+    cursor: pointer; font-size: 1.2rem;
+}
+
+/* Hamburger menu */
+.hamburger {
+    display: none; cursor: pointer;
+}
+.bar {
+    display: block; width: 25px; height: 3px; margin: 5px auto;
+    transition: all 0.3s ease; background-color: var(--text-main);
+}
+
+/* ==========================================================================
+   HERO / BILLBOARD ENGINE
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    padding: 180px 20px 100px 20px;
+    text-align: center;
+    background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 40%);
+}
+.hero-content h1 {
+    font-size: 3.5rem; font-weight: 700; margin-bottom: 20px;
+}
+.hero-content h1 span {
+    background: var(--accent-glow);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.hero-content p {
+    font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin: 0 auto 40px auto;
+}
+.hero-buttons {
+    display: flex; justify-content: center; gap: 20px; margin-bottom: 5px;
+}
+
+/* Countdown Module */
+.countdown-banner {
+    max-width: 600px; margin: 50px auto 0 auto; padding: 20px;
+}
+#countdown {
+    font-size: 1.5rem; font-weight: 700; margin-top: 10px; letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   BUTTON ARCHITECTURE
+   ========================================================================== */
+.btn {
+    padding: 12px 28px; border-radius: 8px; font-weight: 600; text-decoration: none;
+    cursor: pointer; transition: transform 0.2s, opacity 0.2s; border: none;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--accent-glow); color: #fff; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-secondary { background: transparent; border: 1px solid var(--text-muted); color: var(--text-main); }
+.w-100 { width: 100%; }
+
+/* ==========================================================================
+   GRID LAYOUTS AND UI CARDS
+   ========================================================================== */
+.section-padding { padding: 80px 0; }
+.dynamic-page-margin { margin-top: 100px; }
+.section-header { text-align: center; margin-bottom: 50px; }
+.section-header h2 { font-size: 2.5rem; margin-bottom: 10px; }
+.section-header p { color: var(--text-muted); }
+
+/* Control filter framework */
+.filter-container {
+    display: flex; gap: 20px; padding: 20px; margin-bottom: 40px;
+}
+.search-box {
+    flex: 1; display: flex; align-items: center; gap: 10px;
+    background: rgba(0,0,0,0.1); padding: 10px 15px; border-radius: 8px;
+}
+.search-box input {
+    background: none; border: none; color: var(--text-main); width: 100%; outline: none;
+}
+.filter-box select {
+    background: var(--bg-primary); color: var(--text-main); border: 1px solid var(--glass-border);
+    padding: 10px; border-radius: 8px; height: 100%; outline: none;
+}
+
+/* Events Grid & Cards */
+.events-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px;
+}
+.event-card {
+    overflow: hidden; display: flex; flex-direction: column; height: 100%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.event-card:hover {
+    transform: translateY(-5px);
+}
+.event-img-sim {
+    height: 180px; background: var(--accent-glow); opacity: 0.8;
+    position: relative; display: flex; align-items: center; justify-content: center;
+}
+.event-img-sim i { font-size: 3rem; color: #fff; }
+.event-tag {
+    position: absolute; top: 15px; right: 15px; background: rgba(0,0,0,0.6);
+    padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; color: #fff;
+}
+.event-body { padding: 25px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.event-body h3 { margin-bottom: 10px; }
+.event-body p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
+.event-meta { font-size: 0.85rem; color: var(--text-main); margin-bottom: 20px; display: flex; gap: 15px; }
+
+/* ==========================================================================
+   COMPONENTS (FAQs, Testimonials, Newsletter)
+   ========================================================================== */
+.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; padding: 40px; }
+.testimonial-card h4 { margin-top: 15px; color: #6366f1; }
+
+.faq-container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px; }
+.faq-item { padding: 20px; cursor: pointer; }
+.faq-question { display: flex; justify-content: space-between; font-weight: 600; }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; color: var(--text-muted); }
+.faq-item.open .faq-answer { max-height: 100px; margin-top: 15px; }
+
+.newsletter-section { text-align: center; padding: 50px; margin: 60px 0; }
+.newsletter-form { display: flex; max-width: 500px; margin: 25px auto 0 auto; gap: 10px; }
+.newsletter-form input { flex:1; padding: 12px; border-radius: 8px; border:1px solid var(--glass-border); background: rgba(0,0,0,0.1); color: var(--text-main); outline:none;}
+
+/* ==========================================================================
+   ABOUT & CONTACT PAGE LAYOUT SPECIFICS
+   ========================================================================== */
+.text-center { text-align: center; }
+.lead-text { max-width: 700px; margin: 20px auto 0 auto; color: var(--text-muted); }
+.benefits-grid, .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 40px; }
+.benefit-card, .team-card { padding: 30px; text-align: center; }
+.benefit-icon { font-size: 2.5rem; margin-bottom: 15px; color: #a855f7; }
+.avatar-placeholder { width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; margin: 0 auto 15px auto; font-size: 2rem; }
+
+.contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+.contact-form-container { padding: 40px; }
+.form-group { margin-bottom: 20px; display:flex; flex-direction:column; gap: 5px; }
+.form-group label { font-size: 0.9rem; font-weight: 600; }
+.form-group input, .form-group textarea { padding: 12px; border-radius:8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.1); color:var(--text-main); outline:none; }
+.error-msg { color: #ef4444; font-size: 0.8rem; display: none; }
+.contact-details { display:flex; flex-direction:column; gap: 20px; }
+.info-card { padding: 30px; display: flex; flex-direction: column; gap:15px; }
+.map-placeholder { flex: 1; display:flex; align-items:center; justify-content:center; text-align:center; padding: 20px; min-height: 200px;}
+.map-icon { font-size: 3rem; margin-bottom: 10px; opacity: 0.5; }
+
+/* ==========================================================================
+   MODAL SYSTEMS & NOTIFICATION UTILITIES
+   ========================================================================== */
+.modal {
+    position: fixed; top:0; left:0; width:100vw; height:100vh; background: rgba(0,0,0,0.6);
+    display: none; align-items:center; justify-content:center; z-index: 2000; padding: 20px;
+}
+.modal-content { max-width: 500px; width:100%; padding: 40px; position: relative; }
+.close-modal { position: absolute; top:20px; right:20px; font-size: 1.5rem; cursor:pointer; }
+
+.toast {
+    position: fixed; bottom: 30px; right: -300px; background: #22c55e; color: #fff;
+    padding: 15px 30px; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: right 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); z-index: 3000;
+}
+.toast.show { right: 30px; }
+
+.scroll-btn {
+    position: fixed; bottom: 30px; left: 30px; width: 45px; height: 45px; border-radius: 50%;
+    background: var(--accent-glow); border:none; color:#fff; cursor:pointer; display:none;
+    align-items:center; justify-content:center; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1000;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.footer { margin-top: auto; padding: 30px 20px; border-top: 1px solid var(--glass-border); text-align:center; background: var(--glass-bg); }
+.footer-container { display:flex; flex-direction:column; align-items:center; gap: 15px; }
+.social-links { display:flex; gap:20px; font-size: 1.2rem; }
+.social-links a { color: var(--text-muted); transition: color 0.3s; }
+.social-links a:hover { color: var(--text-main); }
+
+/* ==========================================================================
+   RESPONSIVE DESIGN BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 768px) {
+    .hamburger { display: block; }
+    .hamburger.active .bar:nth-child(2) { opacity: 0; }
+    .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    
+    .nav-menu {
+        position: fixed; left: -100%; top: 70px; gap: 0; flex-direction: column;
+        background: var(--bg-primary); width: 100%; text-align: center;
+        transition: 0.3s; box-shadow: 0 10px 27px rgba(0,0,0,0.05);
+        padding: 40px 0; border-bottom: 1px solid var(--glass-border);
+    }
+    .nav-menu.active { left: 0; }
+    .nav-menu .nav-link { margin: 15px 0; width: 100%; }
+    .hero-content h1 { font-size: 2.2rem; }
+    .contact-wrapper { grid-template-columns: 1fr; }
+    .filter-container { flex-direction: column; }
+}

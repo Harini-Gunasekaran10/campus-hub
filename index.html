@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Event Hub | Discover & Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="preloader">
+        <div class="spinner"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><i class="fa-solid fa-graduation-cap"></i> Campus<span>Hub</span></a>
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <button id="themeToggle" class="theme-btn" aria-label="Toggle Theme"><i class="fa-solid fa-moon"></i></button>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="animate-text">Connect, Experience, <span>Grow.</span></h1>
+            <p>Your ultimate gateway to campus life. Discover hackathons, cultural fests, and workshops happening around you.</p>
+            <div class="hero-buttons">
+                <a href="#events" class="btn btn-primary">Explore Events</a>
+                <a href="about.html" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="countdown-banner glass">
+            <p>🚀 Next Mega Event: <strong>TechXplore 2026</strong> starts in:</p>
+            <div id="countdown">
+                <span id="days">00</span>d : <span id="hours">00</span>h : <span id="minutes">00</span>m : <span id="seconds">00</span>s
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section id="events" class="section-padding">
+            <div class="section-header">
+                <h2>Featured Events</h2>
+                <p>Find your tribe and build unforgettable memories.</p>
+            </div>
+
+            <div class="filter-container glass">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="eventSearch" placeholder="Search events by title or keywords...">
+                </div>
+                <div class="filter-box">
+                    <select id="categoryFilter">
+                        <option value="all">All Categories</option>
+                        <option value="tech">Technical</option>
+                        <option value="cultural">Cultural</option>
+                        <option value="sports">Sports</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="events-grid" id="eventsGrid">
+                </div>
+        </section>
+
+        <section class="section-padding glass dynamic-section">
+            <div class="section-header">
+                <h2>What Students Say</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>"Campus Event Hub completely changed how I find networking events. Registering takes just two clicks!"</p>
+                    <h4>- Sarah Jenkins, Computer Science</h4>
+                </div>
+                <div class="testimonial-card">
+                    <p>"The countdown timer keeps me on my toes. I missed zero cultural fests this semester!"</p>
+                    <h4>- Alex Rivera, Business Admin</h4>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item glass">
+                    <div class="faq-question">How do I track my registered events? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer"><p>Your registered events are securely saved in your browser's local storage. They'll pop up right on your screen upon registration success!</p></div>
+                </div>
+                <div class="faq-item glass">
+                    <div class="faq-question">Is registration free for all events? <i class="fa-solid fa-chevron-down"></i></div>
+                    <div class="faq-answer"><p>Most campus-hosted events are completely free! Pricing rules, if any, will be stated on individual event forms.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="newsletter-section glass">
+            <h3>Subscribe to Our Newsletter</h3>
+            <p>Get instant updates about newly scheduled events on campus directly to your inbox.</p>
+            <form id="newsletterForm" class="newsletter-form">
+                <input type="email" placeholder="Enter your college email" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </section>
+
+    </main>
+
+    <div id="registrationModal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-modal">&times;</span>
+            <h2 id="modalEventTitle">Register for Event</h2>
+            <form id="eventRegForm">
+                <input type="hidden" id="modalEventId">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">College Email Address</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="regRoll">Roll Number / Student ID</label>
+                    <input type="text" id="regRoll" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Confirm Registration</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Registration Successful! 🎉</div>
+
+    <button id="scrollToTop" class="scroll-btn" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <p>&copy; 2026 Campus Event Hub. Developed for the Vibe Coding Challenge.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Github"><i class="fa-brands fa-github"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
